@@ -1,0 +1,93 @@
+{
+  "name": "inline-review",
+  "displayName": "Inline Review",
+  "description": "See unstaged Git edits live in the editor, with optional review sessions.",
+  "publisher": "local-tools",
+  "version": "0.3.3",
+  "enabledApiProposals": ["editorInsets"],
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "test": "node --test test/review.test.js",
+    "test:ui": "node test/vscode-smoke.js && node test/vscode-live.js"
+  },
+  "dependencies": {
+    "diff": "^8.0.3",
+    "highlight.js": "^11.11.1"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "inlineReview.start",
+        "title": "Inline Review: Start Session"
+      },
+      {
+        "command": "inlineReview.open",
+        "title": "Inline Review: Open Review"
+      },
+      {
+        "command": "inlineReview.reviewWorkingFile",
+        "title": "Inline Review: Review Current File vs HEAD"
+      },
+      {
+        "command": "inlineReview.stop",
+        "title": "Inline Review: End Session"
+      }
+    ],
+    "configuration": {
+      "title": "Inline Review",
+      "properties": {
+        "inlineReview.liveHighlight": {
+          "type": "boolean",
+          "default": true,
+          "description": "Highlight unstaged Git additions and deletions in regular editors."
+        },
+        "inlineReview.autoOpen": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open the review when the first change arrives, without taking focus."
+        }
+      }
+    },
+    "colors": [
+      {
+        "id": "inlineReview.insertedLineBackground",
+        "description": "Background for unstaged added lines in a regular editor.",
+        "defaults": { "dark": "#5d862b38", "light": "#65a3282e", "highContrast": "#68a63d55" }
+      },
+      {
+        "id": "inlineReview.insertedTextBackground",
+        "description": "Background for unstaged characters inserted within an existing line.",
+        "defaults": { "dark": "#70a72f50", "light": "#65a32844", "highContrast": "#68a63d99" }
+      },
+      {
+        "id": "inlineReview.deletedTextEmphasis",
+        "description": "Background for deleted characters shown inline with strikethrough.",
+        "defaults": { "dark": "#bd485545", "light": "#cc364844", "highContrast": "#c43b5088" }
+      },
+      {
+        "id": "inlineReview.deletedTextBackground",
+        "description": "Background of the inline preview for unstaged deleted text.",
+        "defaults": { "dark": "#9c343c48", "light": "#cb44482e", "highContrast": "#ca323855" }
+      }
+    ]
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}
